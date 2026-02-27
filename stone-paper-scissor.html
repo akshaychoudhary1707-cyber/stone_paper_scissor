@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewpoint" content="width=device-width, initial-scale=1.0">
+    <title> Stone Paper Scissors </title>
+</head>
+   <style>
+       h1{
+           text-align: center;
+       }
+      .container{
+          display: flex;
+          justify-content: space-evenly;
+          width: 1410px;
+          height: 500px;
+          border: black solid 3px;
+          margin: 0px;
+          align-items: center;
+          padding-bottom: 20px;
+          
+       }
+       .point{
+          display: flex;
+          justify-content: space-evenly;
+          width: 1410px;
+          height: 40px;
+          margin: 0px;
+          align-items: center;
+          padding-bottom: 20px;
+       }
+       .box1{
+           height: 300px;
+           width: 300px;
+           border-radius: 50%;
+           border: 3px red solid;
+           display: inline-block;
+           outline: none;
+       }
+       #stone:hover{
+           border: 5px solid cyan;
+           height: 320px;
+           width: 320px;
+           border-radius: 50%;
+       }
+       #paper:hover{
+           border: 5px solid cyan;
+           height: 320px;
+           width: 320px;
+           border-radius: 50%;
+       }
+       #scissor:hover{
+           border: 5px solid cyan;
+           height: 320px;
+           width: 320px;
+           border-radius: 50%;
+       }
+   </style>
+    <body>
+        <h1> Stone Paper Scissor </h1>
+        <br><br>
+        <div class="container">
+            <button class="box1" id="stone"><img src="C:\Users\aksha\OneDrive\Documents\Projects\Stone-Paper_Scissor\stone.png"></button>
+            <button class="box1" id="paper"><img src="C:\Users\aksha\OneDrive\Documents\Projects\Stone-Paper_Scissor\paper.png"></button>
+            <button class="box1" id="scissor"><img src="C:\Users\aksha\OneDrive\Documents\Projects\Stone-Paper_Scissor\scissor.png"></button>
+        </div>
+        <br><br>
+        <div class="point">
+           <div class="box2">
+               <h2> Player : <span id="player">0</span></h2>
+           </div>
+           <div class="box2">
+               <h2> Bot : <span id="computer">0</span></h2>
+           </div>
+        </div>
+    </body>
+    
+    <script>
+        var l=["stone","paper","scissor"];
+        var choice;
+        var result;
+        var Player=0;
+        var computer=0;
+
+        var buttons = document.querySelectorAll(".box1");
+
+        buttons.forEach(function(btn) {
+            btn.addEventListener("click", function() {
+                var bot=l[Math.floor(Math.random()*l.length)]
+                console.log("bot choice is ",bot);
+                choice = this.id;
+                console.log("User choice is", choice);
+                alert("The Bot Choice is "+bot);
+                
+                
+                if((bot=="stone" && choice=="stone") || (bot=="paper" && choice=="paper") || (bot=="scissor" && choice=="scissor")){
+                    result="Draw";
+                }
+                else if((bot=="stone" && choice=="paper") || (bot=="paper" && choice=="scissor") || (bot=="scissor" && choice=="stone")){
+                    result="Player";
+                }
+                else if((bot=="stone" && choice=="scissor") || (bot=="paper" && choice=="stone") || (bot=="scissor" && choice=="paper")){
+                    result="Bot";
+                }
+                if(result=="Player"){
+                    Player++;
+                }
+                if(result=="Bot"){
+                    computer++;
+                }
+        
+                document.getElementById("player").textContent = Player;
+                document.getElementById("computer").textContent = computer;
+            });
+        });    
+    </script>
+</html>
