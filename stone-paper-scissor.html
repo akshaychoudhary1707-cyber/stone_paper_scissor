@@ -9,15 +9,20 @@
        h1{
            text-align: center;
        }
+       .Gameboard{
+           border: 3px solid black;
+           width: 1410px;
+       }
       .container{
           display: flex;
           justify-content: space-evenly;
           width: 1410px;
           height: 500px;
-          border: black solid 3px;
           margin: 0px;
           align-items: center;
           padding-bottom: 20px;
+          background-color: aqua;
+          box-sizing: border-box;
           
        }
        .point{
@@ -28,29 +33,33 @@
           margin: 0px;
           align-items: center;
           padding-bottom: 20px;
+          border-bottom: 3px solid black;
+          background-color: cornflowerblue;
+          color: white;
+          font-weight: 300;    
        }
        .box1{
            height: 300px;
            width: 300px;
            border-radius: 50%;
-           border: 3px red solid;
+           border: 7px red solid;
            display: inline-block;
            outline: none;
        }
        #stone:hover{
-           border: 5px solid cyan;
+           border: 10px solid blue;
            height: 320px;
            width: 320px;
            border-radius: 50%;
        }
        #paper:hover{
-           border: 5px solid cyan;
+           border: 10px solid blue;
            height: 320px;
            width: 320px;
            border-radius: 50%;
        }
        #scissor:hover{
-           border: 5px solid cyan;
+           border: 10px solid blue;
            height: 320px;
            width: 320px;
            border-radius: 50%;
@@ -59,20 +68,22 @@
     <body>
         <h1> Stone Paper Scissor </h1>
         <br><br>
-        <div class="container">
-            <button class="box1" id="stone"><img src="C:\Users\aksha\OneDrive\Documents\Projects\Stone-Paper_Scissor\stone.png"></button>
-            <button class="box1" id="paper"><img src="C:\Users\aksha\OneDrive\Documents\Projects\Stone-Paper_Scissor\paper.png"></button>
-            <button class="box1" id="scissor"><img src="C:\Users\aksha\OneDrive\Documents\Projects\Stone-Paper_Scissor\scissor.png"></button>
+        <div class="Gameboard">
+            <div class="point">
+               <div class="box2">
+                   <h2> Player : <span id="player">0</span></h2>
+               </div>
+               <div class="box2">
+                   <h2> Bot : <span id="computer">0</span></h2>
+               </div>
+            </div>
+            <div class="container">
+                <button class="box1" id="stone"><img src="C:\Users\aksha\OneDrive\Documents\Projects\Stone-Paper_Scissor\stone.png"></button>
+                <button class="box1" id="paper"><img src="C:\Users\aksha\OneDrive\Documents\Projects\Stone-Paper_Scissor\paper.png"></button>
+                <button class="box1" id="scissor"><img src="C:\Users\aksha\OneDrive\Documents\Projects\Stone-Paper_Scissor\scissor.png"></button>
+            </div>
         </div>
-        <br><br>
-        <div class="point">
-           <div class="box2">
-               <h2> Player : <span id="player">0</span></h2>
-           </div>
-           <div class="box2">
-               <h2> Bot : <span id="computer">0</span></h2>
-           </div>
-        </div>
+        <br><br>  
     </body>
     
     <script>
